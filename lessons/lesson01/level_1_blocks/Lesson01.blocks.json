@@ -1,0 +1,52 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson01/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 1,
+  "title": "Show Starter (Blocks)",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## 1. Say hello and look around\nAdd a **say** block, then a **look** block, then **look centre**. Press **Run** and watch TonyPi's head move.",
+      "toolbox": ["when_run", "say_text", "head_look", "head_center"],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [{"type": "when_run", "id": "start_block", "x": 480, "y": 40}]
+        }
+      },
+      "locked": ["start_block"],
+      "hint": "Snap say under when Run clicked, then the head blocks after.",
+      "show_python": false
+    },
+    {
+      "id": "step2",
+      "instructions": "## 2. Walk and turn\nAdd a **walk forward** block and a **turn** block. Each step is one playback of the walking motion -- try 2 or 3 steps.",
+      "toolbox": ["when_run", "say_text", "head_look", "head_center", "move_forward", "move_backward", "move_turn", "move_stop"],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [{"type": "when_run", "id": "start_block", "x": 480, "y": 40}]
+        }
+      },
+      "locked": ["start_block"],
+      "hint": "Always finish with \"stop moving\" so TonyPi doesn't keep playing the last action.",
+      "show_python": false
+    },
+    {
+      "id": "step3",
+      "instructions": "## 3. Show an expression\nAdd a **show expression** block -- try happy, then excited -- along with a nod or shake.",
+      "toolbox": ["when_run", "say_text", "head_look", "head_center", "head_nod", "head_shake", "emotion_express", "move_forward", "move_turn", "move_stop"],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [{"type": "when_run", "id": "start_block", "x": 480, "y": 40}]
+        }
+      },
+      "locked": ["start_block"],
+      "hint": "Try pairing \"happy\" with a nod, and \"confused\" with a head shake.",
+      "show_python": true
+    }
+  ]
+}

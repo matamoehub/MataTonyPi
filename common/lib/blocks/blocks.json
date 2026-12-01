@@ -1,0 +1,259 @@
+{
+  "format": "tonypi-block-catalogue",
+  "format_version": 1,
+  "blocks": [
+    {
+      "type": "when_run",
+      "category": "Events",
+      "python": null,
+      "is_event_root": true,
+      "json": {
+        "type": "when_run",
+        "message0": "when Run clicked",
+        "nextStatement": null,
+        "colour": 290,
+        "tooltip": "The program starts here. Every program needs exactly one of these.",
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "type": "move_forward",
+      "category": "Move",
+      "python": "myRobot.motion.walk_forward(steps={STEPS})",
+      "json": {
+        "type": "move_forward",
+        "message0": "walk forward %1 steps",
+        "args0": [
+          {"type": "field_number", "name": "STEPS", "value": 1, "min": 1, "max": 20, "precision": 1}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Play the walk-forward action group this many times."
+      }
+    },
+    {
+      "type": "move_backward",
+      "category": "Move",
+      "python": "myRobot.motion.walk_backward(steps={STEPS})",
+      "json": {
+        "type": "move_backward",
+        "message0": "walk backward %1 steps",
+        "args0": [
+          {"type": "field_number", "name": "STEPS", "value": 1, "min": 1, "max": 20, "precision": 1}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Play the walk-backward action group this many times."
+      }
+    },
+    {
+      "type": "move_turn",
+      "category": "Move",
+      "python": "myRobot.motion.turn_{DIRECTION}(steps={STEPS})",
+      "json": {
+        "type": "move_turn",
+        "message0": "turn %1 %2 steps",
+        "args0": [
+          {"type": "field_dropdown", "name": "DIRECTION", "options": [["left", "left"], ["right", "right"]]},
+          {"type": "field_number", "name": "STEPS", "value": 1, "min": 1, "max": 20, "precision": 1}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Turn on the spot."
+      }
+    },
+    {
+      "type": "move_step_sideways",
+      "category": "Move",
+      "is_advanced": true,
+      "python": "myRobot.motion.step_{DIRECTION}(steps={STEPS})",
+      "json": {
+        "type": "move_step_sideways",
+        "message0": "step %1 %2 steps",
+        "args0": [
+          {"type": "field_dropdown", "name": "DIRECTION", "options": [["left", "left"], ["right", "right"]]},
+          {"type": "field_number", "name": "STEPS", "value": 1, "min": 1, "max": 20, "precision": 1}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Step sideways without turning."
+      }
+    },
+    {
+      "type": "move_stop",
+      "category": "Move",
+      "python": "myRobot.motion.stop()",
+      "json": {
+        "type": "move_stop",
+        "message0": "stop moving",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Stop walking right now."
+      }
+    },
+    {
+      "type": "wait_seconds",
+      "category": "Move",
+      "python": "time.sleep({SECONDS})",
+      "json": {
+        "type": "wait_seconds",
+        "message0": "wait %1 seconds",
+        "args0": [
+          {"type": "field_number", "name": "SECONDS", "value": 1, "min": 0, "max": 30, "precision": 0.1}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Pause for a number of seconds."
+      }
+    },
+    {
+      "type": "head_look",
+      "category": "Head",
+      "python": "myRobot.head.look_{DIRECTION}()",
+      "json": {
+        "type": "head_look",
+        "message0": "look %1",
+        "args0": [
+          {"type": "field_dropdown", "name": "DIRECTION", "options": [["left", "left"], ["right", "right"], ["up", "up"], ["down", "down"]]}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 260,
+        "tooltip": "Turn the head to look that way."
+      }
+    },
+    {
+      "type": "head_center",
+      "category": "Head",
+      "python": "myRobot.head.center()",
+      "json": {
+        "type": "head_center",
+        "message0": "look centre",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 260,
+        "tooltip": "Point the head straight ahead."
+      }
+    },
+    {
+      "type": "head_nod",
+      "category": "Head",
+      "python": "myRobot.head.nod()",
+      "json": {
+        "type": "head_nod",
+        "message0": "nod (yes)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 260,
+        "tooltip": "Nod the head up and down, like saying yes."
+      }
+    },
+    {
+      "type": "head_shake",
+      "category": "Head",
+      "python": "myRobot.head.shake()",
+      "json": {
+        "type": "head_shake",
+        "message0": "shake (no)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 260,
+        "tooltip": "Shake the head left and right, like saying no."
+      }
+    },
+    {
+      "type": "emotion_express",
+      "category": "Expression",
+      "python": "myRobot.emotion.express({EMOTION})",
+      "json": {
+        "type": "emotion_express",
+        "message0": "show %1 expression",
+        "args0": [
+          {
+            "type": "field_dropdown",
+            "name": "EMOTION",
+            "options": [
+              ["happy", "\"happy\""],
+              ["sad", "\"sad\""],
+              ["excited", "\"excited\""],
+              ["confused", "\"confused\""],
+              ["greet", "\"greet\""]
+            ]
+          }
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 300,
+        "tooltip": "Play a built-in body-language expression."
+      }
+    },
+    {
+      "type": "say_text",
+      "category": "Sound",
+      "python": "myRobot.voice.say({TEXT})",
+      "json": {
+        "type": "say_text",
+        "message0": "say %1",
+        "args0": [
+          {"type": "input_value", "name": "TEXT", "check": "String"}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 20,
+        "tooltip": "Speak some text out loud."
+      }
+    },
+    {
+      "type": "sensor_distance_cm",
+      "category": "Sensors",
+      "python": "blocks_runtime.distance_cm_or(myRobot)",
+      "shape": "value",
+      "json": {
+        "type": "sensor_distance_cm",
+        "message0": "distance (cm)",
+        "output": "Number",
+        "colour": 65,
+        "tooltip": "How far away the nearest thing in front is, in centimetres. Reports 999 when nothing is in range or the sensor isn't ready."
+      }
+    },
+    {
+      "type": "sensor_is_closer_than",
+      "category": "Sensors",
+      "python": "(blocks_runtime.distance_cm_or(myRobot) < {CM})",
+      "shape": "value",
+      "json": {
+        "type": "sensor_is_closer_than",
+        "message0": "something closer than %1 cm ?",
+        "args0": [
+          {"type": "field_number", "name": "CM", "value": 20, "min": 1, "max": 500, "precision": 1}
+        ],
+        "output": "Boolean",
+        "colour": 65,
+        "tooltip": "True when something is within that many centimetres."
+      }
+    },
+    {
+      "type": "note_text",
+      "category": "Notes",
+      "python": "# {TEXT}",
+      "json": {
+        "type": "note_text",
+        "message0": "📝 note: %1",
+        "args0": [
+          {"type": "field_input", "name": "TEXT", "text": "explain what this does"}
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 0,
+        "tooltip": "A note for you or your teacher -- same as a # comment in a Jupyter lesson. Doesn't affect the robot."
+      }
+    }
+  ]
+}
