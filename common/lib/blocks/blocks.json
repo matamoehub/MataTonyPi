@@ -111,6 +111,60 @@
       }
     },
     {
+      "type": "pose_home",
+      "category": "Move",
+      "python": "myRobot.home()",
+      "json": {
+        "type": "pose_home",
+        "message0": "go home",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Look straight ahead and stand up -- a full reset pose."
+      }
+    },
+    {
+      "type": "pose_stand",
+      "category": "Move",
+      "python": "myRobot.stand()",
+      "json": {
+        "type": "pose_stand",
+        "message0": "stand up",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Stand up straight."
+      }
+    },
+    {
+      "type": "pose_bow",
+      "category": "Move",
+      "is_advanced": true,
+      "python": "myRobot.pose.bow()",
+      "json": {
+        "type": "pose_bow",
+        "message0": "bow",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Take a bow."
+      }
+    },
+    {
+      "type": "anim_dance",
+      "category": "Move",
+      "is_advanced": true,
+      "python": "myRobot.anim.dance()",
+      "json": {
+        "type": "anim_dance",
+        "message0": "dance",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Play a short dance move."
+      }
+    },
+    {
       "type": "wait_seconds",
       "category": "Move",
       "python": "time.sleep({SECONDS})",
@@ -208,6 +262,87 @@
       }
     },
     {
+      "type": "arms_left_up",
+      "category": "Arms",
+      "python": "myRobot.arms.left_up()",
+      "json": {
+        "type": "arms_left_up",
+        "message0": "lift left arm",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Raise the left arm."
+      }
+    },
+    {
+      "type": "arms_right_up",
+      "category": "Arms",
+      "python": "myRobot.arms.right_up()",
+      "json": {
+        "type": "arms_right_up",
+        "message0": "lift right arm",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Raise the right arm."
+      }
+    },
+    {
+      "type": "arms_hands_up",
+      "category": "Arms",
+      "python": "myRobot.arms.hands_up()",
+      "json": {
+        "type": "arms_hands_up",
+        "message0": "hands up",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Raise both arms up."
+      }
+    },
+    {
+      "type": "arms_open",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.open()",
+      "json": {
+        "type": "arms_open",
+        "message0": "open arms",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Open the arms out."
+      }
+    },
+    {
+      "type": "arms_close",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.close()",
+      "json": {
+        "type": "arms_close",
+        "message0": "close arms",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Bring the arms back in."
+      }
+    },
+    {
+      "type": "arms_center",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.center()",
+      "json": {
+        "type": "arms_center",
+        "message0": "arms to centre",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Return the arms to the neutral position."
+      }
+    },
+    {
       "type": "say_text",
       "category": "Sound",
       "python": "myRobot.voice.say({TEXT})",
@@ -250,6 +385,139 @@
         "output": "Boolean",
         "colour": 65,
         "tooltip": "True when something is within that many centimetres."
+      }
+    },
+    {
+      "type": "sensor_find_color",
+      "category": "Vision",
+      "python": "blocks_runtime.vision_found(myRobot, \"find_color\", {COLOR})",
+      "shape": "value",
+      "json": {
+        "type": "sensor_find_color",
+        "message0": "sees colour %1 ?",
+        "args0": [
+          {
+            "type": "field_dropdown",
+            "name": "COLOR",
+            "options": [["red", "\"red\""], ["green", "\"green\""], ["blue", "\"blue\""], ["yellow", "\"yellow\""]]
+          }
+        ],
+        "output": "Boolean",
+        "colour": 285,
+        "tooltip": "True when the camera currently sees that colour."
+      }
+    },
+    {
+      "type": "sensor_find_object",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "blocks_runtime.vision_found(myRobot, \"find_object\", {NAME})",
+      "shape": "value",
+      "json": {
+        "type": "sensor_find_object",
+        "message0": "sees object %1 ?",
+        "args0": [
+          {"type": "input_value", "name": "NAME", "check": "String"}
+        ],
+        "inputsInline": true,
+        "output": "Boolean",
+        "colour": 285,
+        "tooltip": "True when the camera recognises that object by name (YOLO)."
+      }
+    },
+    {
+      "type": "sensor_find_face",
+      "category": "Vision",
+      "python": "blocks_runtime.vision_found(myRobot, \"find_face\")",
+      "shape": "value",
+      "json": {
+        "type": "sensor_find_face",
+        "message0": "sees a face ?",
+        "output": "Boolean",
+        "colour": 285,
+        "tooltip": "True when the camera sees a face."
+      }
+    },
+    {
+      "type": "sensor_find_tag",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "blocks_runtime.vision_found(myRobot, \"find_tag\", {TAG_ID})",
+      "shape": "value",
+      "json": {
+        "type": "sensor_find_tag",
+        "message0": "sees AprilTag # %1 ?",
+        "args0": [
+          {"type": "field_number", "name": "TAG_ID", "value": 1, "min": 0, "max": 999, "precision": 1}
+        ],
+        "output": "Boolean",
+        "colour": 285,
+        "tooltip": "True when the camera sees that AprilTag marker."
+      }
+    },
+    {
+      "type": "vision_track_color",
+      "category": "Vision",
+      "python": "myRobot.vision.track_color({COLOR})",
+      "json": {
+        "type": "vision_track_color",
+        "message0": "track colour %1",
+        "args0": [
+          {
+            "type": "field_dropdown",
+            "name": "COLOR",
+            "options": [["red", "\"red\""], ["green", "\"green\""], ["blue", "\"blue\""], ["yellow", "\"yellow\""]]
+          }
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 285,
+        "tooltip": "Point the camera at that colour and show what it sees."
+      }
+    },
+    {
+      "type": "vision_track_face",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "myRobot.vision.track_face()",
+      "json": {
+        "type": "vision_track_face",
+        "message0": "track a face",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 285,
+        "tooltip": "Look for a face and show what the camera sees."
+      }
+    },
+    {
+      "type": "vision_scan_for",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "myRobot.vision.scan_for({NAME})",
+      "json": {
+        "type": "vision_scan_for",
+        "message0": "scan for %1",
+        "args0": [
+          {"type": "input_value", "name": "NAME", "check": "String"}
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 285,
+        "tooltip": "Scan for a face or a colour (red/green/blue/yellow) and show what the camera sees."
+      }
+    },
+    {
+      "type": "camera_show_picture",
+      "category": "Vision",
+      "python": "pass",
+      "json": {
+        "type": "camera_show_picture",
+        "message0": "show camera picture",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 285,
+        "tooltip": "Show what the camera sees right now in the Bot panel."
       }
     },
     {

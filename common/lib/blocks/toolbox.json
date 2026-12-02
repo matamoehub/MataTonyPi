@@ -11,17 +11,27 @@
     {
       "name": "Move",
       "colour": "160",
-      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "pose_ready", "wait_seconds"]
+      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "pose_ready", "pose_home", "pose_stand", "wait_seconds"]
     },
     {
       "name": "more",
       "colour": "160",
-      "block_types": ["move_step_sideways"]
+      "block_types": ["move_step_sideways", "pose_bow", "anim_dance"]
     },
     {
       "name": "Head",
       "colour": "260",
       "block_types": ["head_look", "head_center", "head_nod", "head_shake"]
+    },
+    {
+      "name": "Arms",
+      "colour": "230",
+      "block_types": ["arms_left_up", "arms_right_up", "arms_hands_up"]
+    },
+    {
+      "name": "more",
+      "colour": "230",
+      "block_types": ["arms_open", "arms_close", "arms_center"]
     },
     {
       "name": "Expression",
@@ -37,6 +47,16 @@
       "name": "Sensors",
       "colour": "65",
       "block_types": ["sensor_distance_cm", "sensor_is_closer_than"]
+    },
+    {
+      "name": "Vision",
+      "colour": "285",
+      "block_types": ["sensor_find_color", "sensor_find_face", "camera_show_picture", "vision_track_color"]
+    },
+    {
+      "name": "more",
+      "colour": "285",
+      "block_types": ["sensor_find_object", "sensor_find_tag", "vision_track_face", "vision_scan_for"]
     },
     {
       "name": "Logic",

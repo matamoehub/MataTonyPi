@@ -140,6 +140,26 @@ def distance_cm_or(robot, default: float = 999) -> float:
     return value_mm / 10.0
 
 
+def vision_found(robot, method_name: str, arg=None) -> bool:
+    """sensor_find_* block helper. vision.find_color()/find_object()/
+    find_face()/find_tag() return a DetectionResult dataclass (.found);
+    vision.track_color()'s own early-return path returns a plain dict
+    ({"found": False, ...}) instead for an unsupported colour name --
+    handles both shapes rather than assuming one. Missing camera/YOLO
+    is the same "feature unavailable" case as a missing sensor
+    elsewhere in this file -- caught and reported as False, not a
+    crashed program."""
+    try:
+        method = getattr(robot.vision, method_name)
+        result = method(arg) if arg is not None else method()
+    except Exception:
+        return False
+    found = getattr(result, "found", None)
+    if found is None and isinstance(result, dict):
+        found = result.get("found")
+    return bool(found)
+
+
 def _report_error(exc: Exception) -> None:
     message = _friendly_message(exc)
     block_id = _last_block_id or ""
@@ -153,4 +173,5 @@ __all__ = [
     "finish",
     "guard",
     "distance_cm_or",
+    "vision_found",
 ]

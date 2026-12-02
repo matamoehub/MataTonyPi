@@ -129,6 +129,74 @@ def test_distance_cm_or_custom_default():
     assert br.distance_cm_or(robot, default=12) == 12
 
 
+class _DetectionResult:
+    """Stand-in for the real DetectionResult dataclass (.found attribute)."""
+    def __init__(self, found):
+        self.found = found
+
+
+class _FakeVision:
+    def __init__(self, found=True, raises=False, as_dict=False):
+        self._found = found
+        self._raises = raises
+        self._as_dict = as_dict
+        self.last_call = None
+
+    def _result(self):
+        if self._raises:
+            raise RuntimeError("camera not ready")
+        if self._as_dict:
+            return {"found": self._found}
+        return _DetectionResult(self._found)
+
+    def find_color(self, name):
+        self.last_call = ("find_color", name)
+        return self._result()
+
+    def find_face(self):
+        self.last_call = ("find_face", None)
+        return self._result()
+
+
+def test_vision_found_true_from_dataclass_result():
+    br = _load_blocks_runtime()
+    robot = _FakeRobot()
+    robot.vision = _FakeVision(found=True)
+    assert br.vision_found(robot, "find_color", "blue") is True
+    assert robot.vision.last_call == ("find_color", "blue")
+
+
+def test_vision_found_false_from_dataclass_result():
+    br = _load_blocks_runtime()
+    robot = _FakeRobot()
+    robot.vision = _FakeVision(found=False)
+    assert br.vision_found(robot, "find_color", "blue") is False
+
+
+def test_vision_found_handles_dict_shaped_result():
+    """track_color()'s own unsupported-colour early return is a plain
+    dict, not the DetectionResult dataclass every other method returns."""
+    br = _load_blocks_runtime()
+    robot = _FakeRobot()
+    robot.vision = _FakeVision(found=True, as_dict=True)
+    assert br.vision_found(robot, "find_color", "blue") is True
+
+
+def test_vision_found_with_no_argument():
+    br = _load_blocks_runtime()
+    robot = _FakeRobot()
+    robot.vision = _FakeVision(found=True)
+    assert br.vision_found(robot, "find_face") is True
+    assert robot.vision.last_call == ("find_face", None)
+
+
+def test_vision_found_false_on_failure():
+    br = _load_blocks_runtime()
+    robot = _FakeRobot()
+    robot.vision = _FakeVision(raises=True)
+    assert br.vision_found(robot, "find_color", "blue") is False
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failures = 0

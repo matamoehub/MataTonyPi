@@ -106,6 +106,30 @@ def test_lesson_schema_names_match_actual_conventions():
     assert "steps" in schema["required_top_level_keys"]
 
 
+def test_field_input_args_never_land_in_executable_python():
+    """generators.js substitutes a field_input arg's value RAW, with no
+    quoting/escaping -- its own comment calls this safe only for a
+    template that places it inside a '#' comment (note_text). A
+    field_input landing in real code can break the generated program
+    (unbalanced quotes) or, worse, let a student's text inject extra
+    Python statements. Caught for real: sensor_find_object and
+    vision_scan_for were both built with field_input before this test
+    existed. A block needing free text in real code should use
+    input_value + check:"String" instead, the same safe pattern
+    say_text already uses -- Blockly's own code generator quotes that
+    properly."""
+    catalogue = _load("blocks.json")
+    problems = []
+    for entry in catalogue["blocks"]:
+        template = entry.get("python")
+        if template is None or template.lstrip().startswith("#"):
+            continue
+        for arg in entry["json"].get("args0", []):
+            if arg["type"] == "field_input" and f"{{{arg['name']}}}" in template:
+                problems.append(f"{entry['type']}: field_input '{arg['name']}' substituted into real code")
+    assert problems == [], "\n".join(problems)
+
+
 if __name__ == "__main__":
     import sys
 
