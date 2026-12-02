@@ -11,12 +11,12 @@
     {
       "name": "Move",
       "colour": "160",
-      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "pose_ready", "pose_home", "pose_stand", "wait_seconds"]
+      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "wait_seconds"]
     },
     {
       "name": "more",
       "colour": "160",
-      "block_types": ["move_step_sideways", "pose_bow"]
+      "block_types": ["move_step_sideways", "pose_ready", "pose_home", "pose_stand"]
     },
     {
       "name": "Head",
@@ -26,27 +26,32 @@
     {
       "name": "Arms",
       "colour": "230",
-      "block_types": ["arms_left_up", "arms_right_up", "arms_hands_up"]
+      "block_types": ["arms_left_up", "arms_right_up", "arms_hands_up", "arms_open", "arms_close", "arms_center"]
     },
     {
       "name": "more",
       "colour": "230",
-      "block_types": ["arms_open", "arms_close", "arms_center", "arms_punch_left", "arms_punch_right", "arms_punch_both", "arms_kick_left", "arms_kick_right"]
-    },
-    {
-      "name": "Tricks",
-      "colour": "15",
-      "block_types": ["anim_dance", "anim_wave", "anim_greet", "anim_celebrate", "anim_martial_arts", "anim_think"]
-    },
-    {
-      "name": "more",
-      "colour": "15",
-      "block_types": ["anim_bow_deep", "anim_catch_ball", "anim_sad", "anim_yes", "anim_no", "anim_scan"]
+      "block_types": ["arms_punch_left", "arms_punch_right", "arms_punch_both", "arms_kick_left", "arms_kick_right"]
     },
     {
       "name": "Expression",
       "colour": "300",
-      "block_types": ["emotion_express"]
+      "block_types": ["emotion_express", "anim_greet", "pose_bow"]
+    },
+    {
+      "name": "more",
+      "colour": "300",
+      "block_types": ["anim_think", "anim_sad", "anim_yes", "anim_no"]
+    },
+    {
+      "name": "Tricks",
+      "colour": "15",
+      "block_types": ["anim_dance", "anim_wave", "anim_celebrate", "anim_martial_arts"]
+    },
+    {
+      "name": "more",
+      "colour": "15",
+      "block_types": ["anim_bow_deep", "anim_catch_ball", "anim_scan"]
     },
     {
       "name": "Sound",
