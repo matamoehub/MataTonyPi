@@ -384,6 +384,19 @@
       }
     },
     {
+      "type": "head_scan",
+      "category": "Head",
+      "python": "myRobot.head.scan()",
+      "json": {
+        "type": "head_scan",
+        "message0": "look around with head",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 260,
+        "tooltip": "Sweep the head side to side to look around (lesson11)."
+      }
+    },
+    {
       "type": "emotion_express",
       "category": "Expression",
       "python": "myRobot.emotion.express({EMOTION})",
@@ -558,6 +571,58 @@
         "nextStatement": null,
         "colour": 230,
         "tooltip": "Kick with the right leg."
+      }
+    },
+    {
+      "type": "pickup_approach",
+      "category": "Pickup",
+      "python": "myRobot.pickup.approach_object(\"object\")",
+      "json": {
+        "type": "pickup_approach",
+        "message0": "step toward the object",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 45,
+        "tooltip": "Step forward to get close enough to pick something up (lesson12)."
+      }
+    },
+    {
+      "type": "pickup_grab",
+      "category": "Pickup",
+      "python": "myRobot.pickup.pick_up(\"object\")",
+      "json": {
+        "type": "pickup_grab",
+        "message0": "pick it up",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 45,
+        "tooltip": "Squat down and grab the object in front of the robot (lesson12)."
+      }
+    },
+    {
+      "type": "pickup_carry",
+      "category": "Pickup",
+      "python": "myRobot.pickup.carry()",
+      "json": {
+        "type": "pickup_carry",
+        "message0": "hold it while standing",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 45,
+        "tooltip": "Lift and hold the object after picking it up (lesson12)."
+      }
+    },
+    {
+      "type": "pickup_place_down",
+      "category": "Pickup",
+      "python": "myRobot.pickup.place_down()",
+      "json": {
+        "type": "pickup_place_down",
+        "message0": "put it down",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 45,
+        "tooltip": "Set the object back down (lesson12)."
       }
     },
     {

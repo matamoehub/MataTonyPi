@@ -21,7 +21,12 @@
     {
       "name": "Head",
       "colour": "260",
-      "block_types": ["head_look", "head_center", "head_nod", "head_shake"]
+      "block_types": ["head_look", "head_center", "head_nod", "head_shake", "head_scan"]
+    },
+    {
+      "name": "Pickup",
+      "colour": "45",
+      "block_types": ["pickup_approach", "pickup_grab", "pickup_carry", "pickup_place_down"]
     },
     {
       "name": "Arms",

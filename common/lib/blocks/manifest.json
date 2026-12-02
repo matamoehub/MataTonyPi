@@ -1,7 +1,7 @@
 {
-  "catalogue_version": 6,
+  "catalogue_version": 7,
   "min_student_robot_v2_version": "1.4.2",
-  "description": "Core + fun-move block catalogue for TonyPi: humanoid walk/turn/pose action groups, arms, head gestures, emotion expressions, vision, martial-arts/dance tricks, voice, ToF distance.",
+  "description": "Core + fun-move block catalogue for TonyPi: humanoid walk/turn/pose action groups, arms, head gestures, emotion expressions, vision, martial-arts/dance tricks, voice, ToF distance, pickup/carry.",
   "blocks_file": "blocks.json",
   "toolbox_file": "toolbox.json",
   "lesson_schema_file": "lesson_schema.json"
