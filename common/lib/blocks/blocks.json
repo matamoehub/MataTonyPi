@@ -152,16 +152,82 @@
     },
     {
       "type": "anim_dance",
-      "category": "Move",
-      "is_advanced": true,
+      "category": "Tricks",
       "python": "myRobot.anim.dance()",
       "json": {
         "type": "anim_dance",
         "message0": "dance",
         "previousStatement": null,
         "nextStatement": null,
-        "colour": 160,
+        "colour": 15,
         "tooltip": "Play a short dance move."
+      }
+    },
+    {
+      "type": "anim_wave",
+      "category": "Tricks",
+      "python": "myRobot.anim.wave()",
+      "json": {
+        "type": "anim_wave",
+        "message0": "wave hello",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Wave hello."
+      }
+    },
+    {
+      "type": "anim_celebrate",
+      "category": "Tricks",
+      "python": "myRobot.anim.celebrate()",
+      "json": {
+        "type": "anim_celebrate",
+        "message0": "celebrate",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Play a celebration move."
+      }
+    },
+    {
+      "type": "anim_martial_arts",
+      "category": "Tricks",
+      "python": "myRobot.anim.martial_arts()",
+      "json": {
+        "type": "anim_martial_arts",
+        "message0": "kung fu moves",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Play a short martial-arts combo."
+      }
+    },
+    {
+      "type": "anim_bow_deep",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.bow_deep()",
+      "json": {
+        "type": "anim_bow_deep",
+        "message0": "deep bow",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Take a deeper, more formal bow than the plain bow block."
+      }
+    },
+    {
+      "type": "anim_catch_ball",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.catch_ball()",
+      "json": {
+        "type": "anim_catch_ball",
+        "message0": "catch a ball",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Play the catch-a-ball move."
       }
     },
     {
@@ -340,6 +406,76 @@
         "nextStatement": null,
         "colour": 230,
         "tooltip": "Return the arms to the neutral position."
+      }
+    },
+    {
+      "type": "arms_punch_left",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.punch_left()",
+      "json": {
+        "type": "arms_punch_left",
+        "message0": "punch (left arm)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Throw a punch with the left arm."
+      }
+    },
+    {
+      "type": "arms_punch_right",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.punch_right()",
+      "json": {
+        "type": "arms_punch_right",
+        "message0": "punch (right arm)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Throw a punch with the right arm."
+      }
+    },
+    {
+      "type": "arms_punch_both",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.punch()",
+      "json": {
+        "type": "arms_punch_both",
+        "message0": "punch (both arms)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Throw a punch with the left arm, then the right."
+      }
+    },
+    {
+      "type": "arms_kick_left",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.kick_left()",
+      "json": {
+        "type": "arms_kick_left",
+        "message0": "kick (left leg)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Kick with the left leg."
+      }
+    },
+    {
+      "type": "arms_kick_right",
+      "category": "Arms",
+      "is_advanced": true,
+      "python": "myRobot.arms.kick_right()",
+      "json": {
+        "type": "arms_kick_right",
+        "message0": "kick (right leg)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 230,
+        "tooltip": "Kick with the right leg."
       }
     },
     {

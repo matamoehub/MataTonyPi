@@ -16,7 +16,7 @@
     {
       "name": "more",
       "colour": "160",
-      "block_types": ["move_step_sideways", "pose_bow", "anim_dance"]
+      "block_types": ["move_step_sideways", "pose_bow"]
     },
     {
       "name": "Head",
@@ -31,7 +31,17 @@
     {
       "name": "more",
       "colour": "230",
-      "block_types": ["arms_open", "arms_close", "arms_center"]
+      "block_types": ["arms_open", "arms_close", "arms_center", "arms_punch_left", "arms_punch_right", "arms_punch_both", "arms_kick_left", "arms_kick_right"]
+    },
+    {
+      "name": "Tricks",
+      "colour": "15",
+      "block_types": ["anim_dance", "anim_wave", "anim_celebrate", "anim_martial_arts"]
+    },
+    {
+      "name": "more",
+      "colour": "15",
+      "block_types": ["anim_bow_deep", "anim_catch_ball"]
     },
     {
       "name": "Expression",
