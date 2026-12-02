@@ -231,6 +231,88 @@
       }
     },
     {
+      "type": "anim_greet",
+      "category": "Tricks",
+      "python": "myRobot.anim.greet()",
+      "json": {
+        "type": "anim_greet",
+        "message0": "greet",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Wave hello as a greeting."
+      }
+    },
+    {
+      "type": "anim_think",
+      "category": "Tricks",
+      "python": "myRobot.anim.think()",
+      "json": {
+        "type": "anim_think",
+        "message0": "think (look around)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Look left, then right, then back to centre, like thinking something over."
+      }
+    },
+    {
+      "type": "anim_sad",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.sad()",
+      "json": {
+        "type": "anim_sad",
+        "message0": "act sad",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Bow the head, like feeling sad."
+      }
+    },
+    {
+      "type": "anim_yes",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.yes()",
+      "json": {
+        "type": "anim_yes",
+        "message0": "react: yes",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Nod, meaning yes."
+      }
+    },
+    {
+      "type": "anim_no",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.no()",
+      "json": {
+        "type": "anim_no",
+        "message0": "react: no",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Shake the head, meaning no."
+      }
+    },
+    {
+      "type": "anim_scan",
+      "category": "Tricks",
+      "is_advanced": true,
+      "python": "myRobot.anim.scan()",
+      "json": {
+        "type": "anim_scan",
+        "message0": "look around (scan)",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 15,
+        "tooltip": "Scan the head side to side, like looking for something."
+      }
+    },
+    {
       "type": "wait_seconds",
       "category": "Move",
       "python": "time.sleep({SECONDS})",

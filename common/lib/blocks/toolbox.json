@@ -36,12 +36,12 @@
     {
       "name": "Tricks",
       "colour": "15",
-      "block_types": ["anim_dance", "anim_wave", "anim_celebrate", "anim_martial_arts"]
+      "block_types": ["anim_dance", "anim_wave", "anim_greet", "anim_celebrate", "anim_martial_arts", "anim_think"]
     },
     {
       "name": "more",
       "colour": "15",
-      "block_types": ["anim_bow_deep", "anim_catch_ball"]
+      "block_types": ["anim_bow_deep", "anim_catch_ball", "anim_sad", "anim_yes", "anim_no", "anim_scan"]
     },
     {
       "name": "Expression",
