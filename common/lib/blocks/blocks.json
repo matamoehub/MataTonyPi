@@ -98,6 +98,19 @@
       }
     },
     {
+      "type": "pose_ready",
+      "category": "Move",
+      "python": "myRobot.pose.ready()",
+      "json": {
+        "type": "pose_ready",
+        "message0": "stand ready",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 160,
+        "tooltip": "Move to the neutral standing-ready pose -- good to start and end a program from."
+      }
+    },
+    {
       "type": "wait_seconds",
       "category": "Move",
       "python": "time.sleep({SECONDS})",

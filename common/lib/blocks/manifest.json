@@ -1,5 +1,5 @@
 {
-  "catalogue_version": 1,
+  "catalogue_version": 2,
   "min_student_robot_v2_version": "1.4.2",
   "description": "Core block catalogue for TonyPi: humanoid walk/turn action groups, head gestures, emotion expressions, voice, ToF distance. Arms/pickup/vision/navigation blocks are a follow-up, not in this first catalogue.",
   "blocks_file": "blocks.json",

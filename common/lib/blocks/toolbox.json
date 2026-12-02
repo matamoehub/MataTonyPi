@@ -11,7 +11,7 @@
     {
       "name": "Move",
       "colour": "160",
-      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "wait_seconds"]
+      "block_types": ["move_forward", "move_backward", "move_turn", "move_stop", "pose_ready", "wait_seconds"]
     },
     {
       "name": "more",
