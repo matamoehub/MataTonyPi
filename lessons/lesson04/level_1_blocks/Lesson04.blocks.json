@@ -1,0 +1,42 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson04/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 4 (Blocks) - Single Color Detection",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 4: Single Color Detection\nShow the camera picture, look for one target colour, and make TonyPi react only when that colour is actually found.\n\n**Required flow:** show the camera -> check for your colour -> react if found.",
+      "toolbox": [
+        "when_run",
+        "camera_show_picture",
+        "text",
+        "sensor_find_color",
+        "controls_if",
+        "say_text",
+        "anim_wave",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Drag a \"text\" block with your colour's name (e.g. \"red\") into the colour socket.",
+      "show_python": true
+    }
+  ]
+}

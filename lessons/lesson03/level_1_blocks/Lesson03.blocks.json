@@ -1,0 +1,41 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson03/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 3 (Blocks) - Action Groups and Performances",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 3: Action Groups and Performances\nChoreograph a short performance: wave hello, say a welcome line, dance, celebrate, then take a bow.\n\n**Required flow:** wave -> speech -> dance -> celebrate -> bow.",
+      "toolbox": [
+        "when_run",
+        "say_text",
+        "anim_wave",
+        "anim_dance",
+        "anim_celebrate",
+        "pose_bow",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Say your welcome line right after the wave, before the dance starts.",
+      "show_python": false
+    }
+  ]
+}

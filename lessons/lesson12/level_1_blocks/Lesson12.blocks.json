@@ -1,0 +1,43 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson12/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 12 (Blocks) - Pickup and Intelligent Transport",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 12: Pickup and Intelligent Transport\nChain the whole transport pipeline together: approach the object, pick it up, carry it, check which AprilTag marks the drop-off point, then put it down.\n\n**Required flow:** approach -> pick up -> carry -> check the destination tag -> put it down.",
+      "toolbox": [
+        "when_run",
+        "say_text",
+        "pickup_approach",
+        "pickup_grab",
+        "pickup_carry",
+        "sensor_find_tag",
+        "controls_if",
+        "pickup_place_down",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Announce each stage with a say block so it's easy to tell which step TonyPi is on.",
+      "show_python": true
+    }
+  ]
+}

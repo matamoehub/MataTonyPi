@@ -1,0 +1,41 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson09/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 9 (Blocks) - Line Follow",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 9: Line Follow\nTreat a coloured line like any other vision target: repeatedly step toward it so TonyPi stays aligned as it moves along the line.\n\n**Required flow:** repeat: step toward the line colour, then wait a moment.",
+      "toolbox": [
+        "when_run",
+        "text",
+        "sensor_find_color",
+        "vision_move_towards_color",
+        "controls_repeat_ext",
+        "wait_seconds",
+        "say_text"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "If TonyPi over-corrects, try a shorter wait between steps.",
+      "show_python": true
+    }
+  ]
+}

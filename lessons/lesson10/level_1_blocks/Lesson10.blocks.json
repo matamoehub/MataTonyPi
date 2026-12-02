@@ -1,0 +1,42 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson10/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 10 (Blocks) - Tag Detection and Tag Actions",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 10: Tag Detection and Tag Actions\nCheck for a few different AprilTag numbers and give each one a different reaction.\n\n**Required flow:** check for tag 1, then tag 2, then tag 3 -- a different robot response for each, and a clear \"no tag\" case.",
+      "toolbox": [
+        "when_run",
+        "sensor_find_tag",
+        "controls_if",
+        "say_text",
+        "anim_wave",
+        "anim_dance",
+        "pose_bow",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "The tag number is a field right on the \"sees AprilTag\" block -- no need for a separate number block.",
+      "show_python": true
+    }
+  ]
+}

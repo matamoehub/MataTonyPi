@@ -1,0 +1,44 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson08/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 8 (Blocks) - Auto Shooting",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 8: Auto Shooting\nDetect a ball colour, step toward it a few times to line up and approach, then trigger a kick once TonyPi is close.\n\n**Required flow:** detect the ball -> repeat stepping toward it to align and approach -> kick.",
+      "toolbox": [
+        "when_run",
+        "text",
+        "sensor_find_color",
+        "controls_if",
+        "vision_move_towards_color",
+        "controls_repeat_ext",
+        "arms_kick_left",
+        "arms_kick_right",
+        "say_text",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Approach first with a repeat loop of \"step toward\", and only kick after that loop finishes.",
+      "show_python": true
+    }
+  ]
+}

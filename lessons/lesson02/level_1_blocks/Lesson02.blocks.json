@@ -1,0 +1,43 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson02/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 2 (Blocks) - Talking, Head Movement, and Gestures",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 2: Talking, Head Movement, and Gestures\nMake TonyPi expressive: say hello, look in different directions, then compare a yes-style nod with a no-style shake, and finish with one arm gesture plus a greeting animation.\n\n**Required flow:** introduce itself with speech -> look around -> nod and shake -> one arm gesture + greet.",
+      "toolbox": [
+        "when_run",
+        "say_text",
+        "head_look",
+        "head_center",
+        "head_nod",
+        "head_shake",
+        "arms_hands_up",
+        "anim_greet",
+        "wait_seconds"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Put a wait block after each move so TonyPi finishes one gesture before starting the next.",
+      "show_python": false
+    }
+  ]
+}

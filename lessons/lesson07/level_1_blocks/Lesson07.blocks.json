@@ -1,0 +1,42 @@
+{
+  "format": "tonypi-blocks-lesson",
+  "format_version": 1,
+  "template_id": "lesson07/level_1_blocks",
+  "template_version": 1,
+  "catalogue_min_version": 8,
+  "title": "Lesson 7 (Blocks) - Object Tracking",
+  "steps": [
+    {
+      "id": "step1",
+      "instructions": "## Lesson 7: Object Tracking\n\"Step toward [colour]\" makes one small correction toward a target each time it runs. Put it inside a repeat loop, with a short wait each time, so TonyPi homes in with several small moves instead of one big one.\n\n**Required flow:** repeat: step toward the colour, then wait a moment -- several times in a row.",
+      "toolbox": [
+        "when_run",
+        "text",
+        "vision_move_towards_color",
+        "sensor_find_color",
+        "controls_if",
+        "controls_repeat_ext",
+        "wait_seconds",
+        "say_text"
+      ],
+      "starter": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "when_run",
+              "id": "start_block",
+              "x": 480,
+              "y": 40
+            }
+          ]
+        }
+      },
+      "locked": [
+        "start_block"
+      ],
+      "hint": "Start with \"repeat 5 times\" -- small corrections are safer than one big move.",
+      "show_python": true
+    }
+  ]
+}
