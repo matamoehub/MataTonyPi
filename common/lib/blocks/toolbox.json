@@ -76,7 +76,18 @@
     {
       "name": "more",
       "colour": "285",
-      "block_types": ["sensor_find_object", "sensor_find_tag", "vision_track_face", "vision_scan_for"]
+      "block_types": ["sensor_find_object", "sensor_find_tag", "vision_track_face", "vision_scan_for", "sensor_player_hand_sign", "sensor_color_x", "vision_move_towards_color"]
+    },
+    {
+      "name": "Game",
+      "colour": "330",
+      "block_types": ["game_rps_countdown", "value_random_rps_move", "game_rps_show_move", "value_rps_winner"]
+    },
+    {
+      "name": "Variables",
+      "colour": "330",
+      "block_types": ["variables_get", "variables_set"],
+      "source": "blockly-core"
     },
     {
       "name": "Logic",

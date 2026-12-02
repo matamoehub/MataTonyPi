@@ -160,6 +160,51 @@ def vision_found(robot, method_name: str, arg=None) -> bool:
     return bool(found)
 
 
+def color_x_or(robot, name: str, default: int = -1) -> int:
+    """sensor_color_x block helper (lesson06: left/centre/right from pixel
+    position). find_color() always returns a DetectionResult, defaulting
+    x to 0 when nothing was found -- that's a real pixel column (left
+    edge), so "not found" is remapped to -1 here instead, a value no
+    legitimate detection can ever produce, rather than reusing 0."""
+    try:
+        result = robot.vision.find_color(str(name))
+    except Exception:
+        return default
+    if not getattr(result, "found", False):
+        return default
+    return int(getattr(result, "x", default))
+
+
+def hand_sign_or(robot, default: str = "") -> str:
+    """sensor_player_hand_sign block helper. vision.recognize_hands() returns
+    a dict with a "game_moves" list (rock/paper/scissors guesses ranked by
+    confidence) -- empty or missing when no hand is read clearly. Returns
+    the top guess, or `default` ("" for the block) rather than raising --
+    same "feature unavailable isn't a crash" treatment as vision_found."""
+    try:
+        result = robot.vision.recognize_hands(show=True)
+    except Exception:
+        return default
+    moves = result.get("game_moves") if isinstance(result, dict) else None
+    if not moves:
+        return default
+    return str(moves[0])
+
+
+def rps_winner(player: str, robot: str) -> str:
+    """value_rps_winner block helper. Same rule lesson13's own winner()
+    notebook helper used -- kept as one call here instead of a page of
+    set/tuple logic a student would otherwise have to assemble themselves
+    just to sequence a game whose point is the robot interaction, not
+    reimplementing rock-paper-scissors' rules from scratch."""
+    if not player:
+        return "retry"
+    if player == robot:
+        return "draw"
+    wins = {("rock", "scissors"), ("paper", "rock"), ("scissors", "paper")}
+    return "player" if (player, robot) in wins else "robot"
+
+
 def _report_error(exc: Exception) -> None:
     message = _friendly_message(exc)
     block_id = _last_block_id or ""
@@ -174,4 +219,7 @@ __all__ = [
     "guard",
     "distance_cm_or",
     "vision_found",
+    "color_x_or",
+    "hand_sign_or",
+    "rps_winner",
 ]

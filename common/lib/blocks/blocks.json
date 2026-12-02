@@ -804,6 +804,117 @@
       }
     },
     {
+      "type": "sensor_color_x",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "blocks_runtime.color_x_or(myRobot, {COLOR})",
+      "shape": "value",
+      "json": {
+        "type": "sensor_color_x",
+        "message0": "x position of %1 (-1 if not found)",
+        "args0": [
+          {"type": "input_value", "name": "COLOR", "check": "String"}
+        ],
+        "inputsInline": true,
+        "output": "Number",
+        "colour": 285,
+        "tooltip": "Pixel column (0-640) of that colour, left to right. -1 when not found (lesson06)."
+      }
+    },
+    {
+      "type": "vision_move_towards_color",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "myRobot.vision.move_towards_color({COLOR}, push=True)",
+      "json": {
+        "type": "vision_move_towards_color",
+        "message0": "step toward %1",
+        "args0": [
+          {"type": "input_value", "name": "COLOR", "check": "String"}
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 285,
+        "tooltip": "One correction toward that colour: side-steps if it's off to one side, walks forward if it's centred. Call this repeatedly in a loop to home in on a target (lessons 7-9)."
+      }
+    },
+    {
+      "type": "sensor_player_hand_sign",
+      "category": "Vision",
+      "is_advanced": true,
+      "python": "blocks_runtime.hand_sign_or(myRobot, \"\")",
+      "shape": "value",
+      "json": {
+        "type": "sensor_player_hand_sign",
+        "message0": "your hand sign (rock/paper/scissors)",
+        "output": "String",
+        "colour": 285,
+        "tooltip": "Reads the camera for a rock, paper, or scissors hand sign (lesson13). Empty text if no hand is seen clearly."
+      }
+    },
+    {
+      "type": "value_random_rps_move",
+      "category": "Game",
+      "python": "random.choice([\"rock\", \"paper\", \"scissors\"])",
+      "shape": "value",
+      "json": {
+        "type": "value_random_rps_move",
+        "message0": "random rock/paper/scissors move",
+        "output": "String",
+        "colour": 330,
+        "tooltip": "TonyPi picks rock, paper, or scissors at random (lesson13)."
+      }
+    },
+    {
+      "type": "game_rps_countdown",
+      "category": "Game",
+      "python": "for _word in (\"Ready\", \"Rock\", \"Paper\", \"Scissors\", \"Go\"):\n    myRobot.say(_word)\n    myRobot.arms.hands_up()\n    time.sleep(0.12)\n    myRobot.arms.center()\n    time.sleep(0.10)\n    time.sleep(0.15)",
+      "json": {
+        "type": "game_rps_countdown",
+        "message0": "count down for rock paper scissors",
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 330,
+        "tooltip": "Say \"Ready, Rock, Paper, Scissors, Go\" with a throwing motion on each beat (lesson13)."
+      }
+    },
+    {
+      "type": "game_rps_show_move",
+      "category": "Game",
+      "python": "if {MOVE} == \"rock\":\n    myRobot.arms.close()\nelif {MOVE} == \"paper\":\n    myRobot.arms.open()\nelse:\n    myRobot.arms.left_up()\n    myRobot.arms.right_up()",
+      "json": {
+        "type": "game_rps_show_move",
+        "message0": "show TonyPi's move %1",
+        "args0": [
+          {"type": "input_value", "name": "MOVE", "check": "String"}
+        ],
+        "inputsInline": true,
+        "previousStatement": null,
+        "nextStatement": null,
+        "colour": 330,
+        "tooltip": "Act out rock (arms closed), paper (arms open), or scissors (both arms up) (lesson13)."
+      }
+    },
+    {
+      "type": "value_rps_winner",
+      "category": "Game",
+      "python": "blocks_runtime.rps_winner({PLAYER}, {ROBOT})",
+      "shape": "value",
+      "json": {
+        "type": "value_rps_winner",
+        "message0": "who wins: player %1 robot %2 ?",
+        "args0": [
+          {"type": "input_value", "name": "PLAYER", "check": "String"},
+          {"type": "input_value", "name": "ROBOT", "check": "String"}
+        ],
+        "inputsInline": true,
+        "output": "String",
+        "colour": 330,
+        "tooltip": "Decide the round: \"player\", \"robot\", \"draw\", or \"retry\" when no hand was seen (lesson13)."
+      }
+    },
+    {
       "type": "note_text",
       "category": "Notes",
       "python": "# {TEXT}",
